@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PromptHelper</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>✨ PromptHelper</h1>
+      <p>Craft high-quality LLM prompts with GitHub Copilot</p>
+      <p style="margin-top:0.5rem"><a href="/history" style="color:var(--accent);font-size:0.875rem;text-decoration:none;">📋 View history →</a></p>
+    </header>
+
+    <!-- Error banner -->
+    <div id="errorBanner" class="banner hidden"></div>
+
+    <!-- Input row (always visible) -->
+    <div class="card" id="inputCard">
+      <div class="card-title">Description</div>
+      <textarea
+        id="description"
+        class="description-input"
+        placeholder="Describe what you want your prompt to do… (Ctrl+Enter to generate)"
+        autofocus
+      ></textarea>
+      <div class="btn-row">
+        <button id="generateBtn" class="btn-primary">
+          <span class="spinner hidden"></span>
+          Generate
+        </button>
+      </div>
+    </div>
+
+    <!-- Workspace: two-column layout shown after generate -->
+    <div id="workspace" class="workspace hidden">
+
+      <!-- Left column: prompt -->
+      <div class="col-prompt">
+        <div id="draftSection" class="col-card hidden">
+          <div class="card-title" id="promptLabel">Draft Prompt</div>
+          <div id="draftOutput" class="prompt-output prompt-tall"></div>
+          <div class="btn-row" style="margin-top:0.75rem;">
+            <button id="optimizeBtn" class="btn-secondary">
+              <span class="spinner hidden"></span>
+              ✨ Optimize
+            </button>
+          </div>
+        </div>
+        <div id="finalSection" class="col-card hidden">
+          <div class="card-title">Final Prompt</div>
+          <div id="finalOutput" class="prompt-output prompt-tall"></div>
+          <div class="btn-row">
+            <button id="copyBtn" class="btn-primary">Copy</button>
+            <button id="newBtn" class="btn-ghost">New Prompt</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column: questions -->
+      <div class="col-questions" id="questionsSection">
+
+        <!-- Scrollable log of past answered Q&A -->
+        <div id="answeredLog" class="answered-log hidden"></div>
+
+        <!-- Current round of questions -->
+        <div id="currentQuestions" class="current-questions">
+          <div class="card-title">Clarifying Questions</div>
+          <p class="hint-text">Check the questions you want to address and add your context below each one.</p>
+          <div id="questionList" class="question-list"></div>
+          <div class="extra-context-section">
+            <label for="extraContext" class="extra-context-label">💬 Extra context <span class="extra-context-hint">(optional — anything not covered above)</span></label>
+            <textarea id="extraContext" class="extra-context-input" placeholder="Add any extra details, constraints, or context you want taken into account…" rows="3"></textarea>
+          </div>
+        </div>
+
+        <!-- Suggestions panel (shown when Optimize is clicked) -->
+        <div id="suggestionsSection" class="hidden">
+          <div class="card-title">Suggested Improvements</div>
+          <p class="hint-text">Select the improvements you want to apply to the draft.</p>
+          <div id="suggestionList" class="suggestion-list"></div>
+        </div>
+
+        <div class="btn-row" style="margin-top:auto;padding-top:1rem;">
+          <button id="updateBtn" class="btn-primary">
+            <span class="spinner hidden"></span>
+            Update
+          </button>
+          <button id="finishBtn" class="btn-success">
+            <span class="spinner hidden"></span>
+            Finish
+          </button>
+          <!-- Apply / Dismiss shown only during optimize mode -->
+          <button id="applyOptBtn" class="btn-primary hidden">
+            <span class="spinner hidden"></span>
+            Apply Selected
+          </button>
+          <button id="dismissOptBtn" class="btn-secondary hidden">Dismiss</button>
+        </div>
+      </div>
+
+    </div><!-- /workspace -->
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

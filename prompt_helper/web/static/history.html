@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PromptHelper — History</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <style>
+    .history-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+
+    .history-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.25rem;
+      cursor: pointer;
+      user-select: none;
+      gap: 1rem;
+    }
+
+    .history-header:hover { background: var(--surface2); }
+
+    .history-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-cli { background: rgba(124,106,255,0.2); color: var(--accent); }
+    .badge-web { background: rgba(62,207,126,0.2); color: var(--green); }
+
+    .history-date { color: var(--muted); font-size: 0.8rem; }
+
+    .history-description {
+      font-size: 0.95rem;
+      color: var(--text);
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .history-title-group {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .history-subdescription {
+      font-size: 0.75rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chevron {
+      color: var(--muted);
+      font-size: 0.8rem;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .history-card.open .chevron { transform: rotate(180deg); }
+
+    .history-body {
+      display: none;
+      padding: 0 1.25rem 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .history-card.open .history-body { display: block; }
+
+    .history-body .prompt-output {
+      margin-top: 0.75rem;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .qa-list { margin-top: 0.75rem; }
+    .qa-item { margin-bottom: 0.6rem; font-size: 0.875rem; }
+    .qa-item .q { color: var(--accent); font-weight: 600; }
+    .qa-item .a { color: var(--muted); margin-left: 1rem; }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      margin-bottom: 1.5rem;
+    }
+    .nav-link:hover { color: var(--text); }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 3rem 0;
+    }
+
+    .empty-state a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>✨ PromptHelper</h1>
+      <p>Craft high-quality LLM prompts with GitHub Copilot</p>
+    </header>
+
+    <a href="/" class="nav-link">← Back to generator</a>
+
+    <div id="errorBanner" class="banner hidden"></div>
+
+    <div class="card" style="margin-bottom:1.5rem;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+        <div>
+          <div class="card-title">Prompt History</div>
+          <p style="color:var(--muted);font-size:0.875rem;">All prompts you have finalized, newest first.</p>
+        </div>
+        <button id="clearAllBtn" class="btn-secondary" style="flex-shrink:0;">Clear All</button>
+      </div>
+    </div>
+
+    <div id="historyList"></div>
+  </div>
+
+  <script src="/static/history.js"></script>
+</body>
+</html>

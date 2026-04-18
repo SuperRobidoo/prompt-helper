@@ -1,0 +1,27 @@
+[project]
+name = "prompt-helper"
+version = "0.1.0"
+description = "Craft high-quality LLM prompts interactively with GitHub Copilot."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.110.0",
+    "openai>=1.0.0",
+    "pyperclip>=1.11.0",
+    "python-dotenv>=1.2.2",
+    "rich>=15.0.0",
+    "typer>=0.24.1",
+    "uvicorn[standard]>=0.29.0",
+]
+
+[project.scripts]
+prompt-helper = "prompt_helper.__main__:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

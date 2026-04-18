@@ -1,0 +1,23 @@
+# Environment variables
+.env
+.env.local
+.env.example
+
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+
+# Virtual environments
+.venv
+
+# Local development files
+.python-version
+.vscode/
+.idea/
+*.swp
+*.swo
